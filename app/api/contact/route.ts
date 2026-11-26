@@ -22,7 +22,7 @@ export async function POST(request: Request) {
 
     // If Resend is configured, use it
     const resendKey = process.env.RESEND_API_KEY;
-    const toEmail = process.env.CONTACT_TO_EMAIL ?? "nafisfuadtanvir@example.com";
+    const toEmail = process.env.CONTACT_TO_EMAIL ?? "nafisf026@gmail.com";
 
     if (resendKey) {
       const res = await fetch("https://api.resend.com/emails", {
