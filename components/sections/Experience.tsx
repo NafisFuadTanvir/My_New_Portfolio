@@ -94,13 +94,13 @@ export function Experience({ profile }: ExperienceProps) {
             <RevealBlock key={job.id} delay={idx * 0.1} className="timeline-item">
               {/* Header row */}
               <div
+                className="exp-header-row"
                 style={{
                   display: "grid",
                   gridTemplateColumns: "1fr auto",
                   alignItems: "baseline",
                   gap: "1rem",
                   marginBottom: "0.25rem",
-                  flexWrap: "wrap",
                 }}
               >
                 <div>
@@ -127,13 +127,13 @@ export function Experience({ profile }: ExperienceProps) {
                 </div>
 
                 {/* Date + type badge */}
-                <div style={{ textAlign: "right" }}>
+                <div className="exp-meta" style={{ textAlign: "right" }}>
                   <p
                     className="mono"
                     style={{
                       color: "var(--color-fg-muted)",
-                      fontSize: "0.68rem",
-                      margin: "0 0 0.2rem",
+                      fontSize: "var(--text-mono)",
+                      margin: "0 0 0.25rem",
                     }}
                   >
                     {formatDate(job.startDate)} — {formatDate(job.endDate)}

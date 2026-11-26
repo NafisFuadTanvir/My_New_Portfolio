@@ -45,7 +45,7 @@ function CursorLabel({ visible, pos }: { visible: boolean; pos: { x: number; y: 
         background: "var(--color-fg)",
         color: "var(--color-bg)",
         fontFamily: "var(--font-jetbrains, monospace)",
-        fontSize: "0.68rem",
+        fontSize: "var(--text-mono)",
         letterSpacing: "0.06em",
         textTransform: "uppercase",
         padding: "0.35em 0.75em",
@@ -131,7 +131,7 @@ function WorkRow({ project, index }: { project: Project; index: number }) {
                 >
                   {project.title}
                 </h3>
-                <span className="mono" style={{ color: "var(--color-fg-muted)", fontSize: "0.68rem" }}>
+                <span className="mono" style={{ color: "var(--color-fg-muted)", fontSize: "var(--text-mono)" }}>
                   <span className={`status-dot status-${project.status}`} aria-hidden="true" />
                   {STATUS_LABEL[project.status] ?? project.status}
                 </span>

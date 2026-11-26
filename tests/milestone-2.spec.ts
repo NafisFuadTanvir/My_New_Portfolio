@@ -154,22 +154,16 @@ test.describe("Milestone 2 — Sections", () => {
     await expect(btn).toBeEnabled();
   });
 
-  test("email reveal button shows partial email before click", async ({ page }) => {
-    const revealBtn = page.locator("#contact button[aria-label='Reveal email address']");
-    await expect(revealBtn).toBeVisible();
-    const text = await revealBtn.textContent();
-    expect(text).toContain("@···");
-  });
-
-  test("email revealed on click", async ({ page }) => {
-    await page.locator("#contact button[aria-label='Reveal email address']").click();
+  test("direct email and phone links are visible", async ({ page }) => {
     const emailLink = page.locator("#contact a[href^='mailto:']");
     await expect(emailLink).toBeVisible();
+    const phoneLink = page.locator("#contact a[href^='tel:']");
+    await expect(phoneLink).toBeVisible();
   });
 
   // ─── Footer ───────────────────────────────────────────────────────────────
-  test("footer has how this site is tested link", async ({ page }) => {
-    await expect(page.locator("footer")).toContainText("How this site is tested");
+  test("footer displays owner name", async ({ page }) => {
+    await expect(page.locator("footer")).toContainText("Nafis Fuad Tanvir");
   });
 
   // ─── Accessibility ────────────────────────────────────────────────────────

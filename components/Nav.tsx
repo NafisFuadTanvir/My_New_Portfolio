@@ -1,9 +1,9 @@
 "use client";
 
 import Link from "next/link";
+import { usePathname } from "next/navigation";
 import { useState } from "react";
 import { motion, AnimatePresence } from "framer-motion";
-import { useScrollHide } from "@/components/motion/useScrollHide";
 
 interface NavProps {
   name: string;
@@ -20,21 +20,28 @@ const NAV_LINKS = [
 
 export function Nav({ name }: NavProps) {
   const [menuOpen, setMenuOpen] = useState(false);
-  const { hidden } = useScrollHide();
+  const pathname = usePathname();
+
+  function handleLogoClick(e: React.MouseEvent<HTMLAnchorElement>) {
+    setMenuOpen(false);
+    if (pathname === "/") {
+      e.preventDefault();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+  }
 
   return (
     <>
-      <motion.header
+      <header
         role="banner"
-        animate={{ y: hidden && !menuOpen ? "-100%" : "0%" }}
-        transition={{ duration: 0.35, ease: [0.25, 0.46, 0.45, 0.94] }}
         style={{
           position: "sticky",
           top: 0,
           zIndex: 100,
           borderBottom: "1px solid var(--color-border)",
-          backgroundColor: "var(--color-bg)",
-          willChange: "transform",
+          backgroundColor: "rgba(12, 11, 9, 0.92)",
+          backdropFilter: "blur(10px)",
+          WebkitBackdropFilter: "blur(10px)",
         }}
       >
         <div
@@ -49,7 +56,8 @@ export function Nav({ name }: NavProps) {
           {/* Logo */}
           <Link
             href="/"
-            aria-label={`${name} — home`}
+            onClick={handleLogoClick}
+            aria-label={`${name} — scroll to top`}
             style={{
               fontFamily: "var(--font-fraunces, Georgia, serif)",
               fontSize: "clamp(0.9rem, 1.5vw, 1.05rem)",
@@ -57,6 +65,7 @@ export function Nav({ name }: NavProps) {
               color: "var(--color-fg)",
               textDecoration: "none",
               fontWeight: 400,
+              cursor: "pointer",
             }}
           >
             Nafis Fuad Tanvir
@@ -123,7 +132,7 @@ export function Nav({ name }: NavProps) {
             </button>
           </div>
         </div>
-      </motion.header>
+      </header>
 
       {/* Mobile full-screen overlay — animated */}
       <AnimatePresence>

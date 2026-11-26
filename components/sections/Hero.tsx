@@ -1,7 +1,6 @@
 "use client";
 
 import type { Profile } from "@/types/content";
-import { LoadSequence } from "@/components/LoadSequence";
 import { motion, useReducedMotion } from "framer-motion";
 import { useMagnet } from "@/components/motion/useMagnet";
 import Image from "next/image";
@@ -60,7 +59,7 @@ export function Hero({ profile }: HeroProps) {
     },
   });
 
-  const initial = shouldReduce ? "visible" : "hidden";
+  const initial = "visible";
   const animate = "visible";
 
   return (
@@ -95,7 +94,7 @@ export function Hero({ profile }: HeroProps) {
 
       {/* Main area */}
       <div
-        className="container"
+        className="container hero-main-grid"
         style={{
           display: "grid",
           gridTemplateColumns: "1fr auto",
@@ -109,15 +108,40 @@ export function Hero({ profile }: HeroProps) {
       >
         {/* Left: label + name */}
         <div style={{ display: "flex", flexDirection: "column", justifyContent: "flex-end" }}>
-          <motion.p
-            className="mono"
-            style={{ marginBottom: "2rem", color: "var(--color-fg-muted)", fontSize: "0.68rem", letterSpacing: "0.1em" }}
+          <motion.div
+            style={{ marginBottom: "1.75rem" }}
             variants={fadeVariant(0.2)}
             initial={initial}
             animate={animate}
           >
-            CSE Graduate &nbsp;·&nbsp; Chattogram, Bangladesh
-          </motion.p>
+            <span
+              className="mono"
+              style={{
+                display: "inline-flex",
+                alignItems: "center",
+                gap: "0.6rem",
+                padding: "0.42rem 0.9rem",
+                background: "var(--color-surface-2)",
+                border: "1px solid var(--color-border-hi)",
+                borderRadius: "999px",
+                color: "var(--color-fg)",
+                fontSize: "var(--text-mono)",
+                letterSpacing: "0.06em",
+              }}
+            >
+              <span
+                aria-hidden="true"
+                style={{
+                  width: "6px",
+                  height: "6px",
+                  borderRadius: "50%",
+                  background: "var(--color-accent)",
+                  flexShrink: 0,
+                }}
+              />
+              CSE Graduate &nbsp;·&nbsp; Chattogram, Bangladesh
+            </span>
+          </motion.div>
 
           <h1
             aria-label={name}
@@ -155,7 +179,7 @@ export function Hero({ profile }: HeroProps) {
 
         {/* Right: Profile photo */}
         <motion.div
-          className="hidden-mobile"
+          className="hero-photo-wrap"
           style={{
             alignSelf: "flex-end",
             position: "relative",
@@ -165,9 +189,10 @@ export function Hero({ profile }: HeroProps) {
           animate={animate}
         >
           <div
+            className="hero-photo-frame"
             style={{
-              width: "clamp(160px, 18vw, 280px)",
-              height: "clamp(160px, 18vw, 280px)",
+              width: "clamp(150px, 18vw, 270px)",
+              aspectRatio: "4 / 5",
               borderRadius: "4px",
               overflow: "hidden",
               border: "1px solid var(--color-border-hi)",
@@ -176,12 +201,12 @@ export function Hero({ profile }: HeroProps) {
             }}
           >
             <Image
-              src="/nafis-photo.jpg"
+              src="/nafis-photo.png"
               alt="Nafis Fuad Tanvir"
               fill
-              style={{ objectFit: "cover", objectPosition: "center top" }}
+              style={{ objectFit: "cover", objectPosition: "center 15%" }}
               priority
-              sizes="(max-width: 768px) 0px, 280px"
+              sizes="(max-width: 768px) 180px, 270px"
             />
           </div>
           {/* Accent corner decoration */}
@@ -203,7 +228,7 @@ export function Hero({ profile }: HeroProps) {
 
       {/* Bottom bar */}
       <div
-        className="container"
+        className="container hero-bottom-grid"
         style={{
           borderTop: "1px solid var(--color-border)",
           paddingBlock: "1.5rem",
@@ -257,31 +282,31 @@ export function Hero({ profile }: HeroProps) {
         {/* Right: location + social */}
         <motion.div
           style={{ display: "flex", flexDirection: "column", gap: "0.75rem", alignItems: "flex-end" }}
-          className="hidden-mobile"
+          className="hero-meta"
           variants={fadeVariant(0.6)}
           initial={initial}
           animate={animate}
         >
-          <p className="mono" style={{ color: "var(--color-fg-muted)" }}>{location}</p>
-          <p className="mono" style={{ color: "var(--color-accent)", textAlign: "right", maxWidth: "24ch" }}>
+          <p className="mono" style={{ color: "var(--color-fg)", fontSize: "var(--text-mono)" }}>{location}</p>
+          <p className="mono" style={{ color: "var(--color-accent)", textAlign: "right", maxWidth: "32ch", lineHeight: 1.45 }}>
             {availability}
           </p>
-          <div style={{ display: "flex", gap: "1rem" }}>
+          <div style={{ display: "flex", gap: "1.1rem" }}>
             {social.github && (
               <a href={social.github} target="_blank" rel="noopener noreferrer"
                 className="underline-draw mono"
-                style={{ color: "var(--color-fg-muted)", fontSize: "0.72rem", letterSpacing: "0.08em" }}
+                style={{ color: "var(--color-fg-muted)", fontSize: "var(--text-mono)", letterSpacing: "0.06em" }}
                 aria-label="GitHub profile">github</a>
             )}
             {social.linkedin && (
               <a href={social.linkedin} target="_blank" rel="noopener noreferrer"
                 className="underline-draw mono"
-                style={{ color: "var(--color-fg-muted)", fontSize: "0.72rem", letterSpacing: "0.08em" }}
+                style={{ color: "var(--color-fg-muted)", fontSize: "var(--text-mono)", letterSpacing: "0.06em" }}
                 aria-label="LinkedIn profile">linkedin</a>
             )}
             {social.email && (
               <a href="#contact" className="underline-draw mono"
-                style={{ color: "var(--color-fg-muted)", fontSize: "0.72rem", letterSpacing: "0.08em" }}>
+                style={{ color: "var(--color-fg-muted)", fontSize: "var(--text-mono)", letterSpacing: "0.06em" }}>
                 email
               </a>
             )}
@@ -289,7 +314,6 @@ export function Hero({ profile }: HeroProps) {
         </motion.div>
       </div>
 
-      <LoadSequence />
     </section>
   );
 }

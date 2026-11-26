@@ -8,7 +8,6 @@ import { Work } from "@/components/sections/Work";
 import { About } from "@/components/sections/About";
 import { Experience } from "@/components/sections/Experience";
 import { Skills } from "@/components/sections/Skills";
-import { TestingApproach } from "@/components/sections/TestingApproach";
 import { Credentials } from "@/components/sections/Credentials";
 import { Repos } from "@/components/sections/Repos";
 import { Contact } from "@/components/sections/Contact";
@@ -32,7 +31,6 @@ export default async function HomePage() {
           <About profile={profile} />
           <Experience profile={profile} />
           <Skills profile={profile} />
-          <TestingApproach profile={profile} />
           <Credentials profile={profile} />
           <Repos repos={repos} fromCache={fromCache} />
           <Contact profile={profile} />

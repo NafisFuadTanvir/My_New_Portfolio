@@ -62,7 +62,7 @@ function Lightbox({ src, alt, onClose }: { src: string; alt: string; onClose: ()
               border: "1px solid rgba(255,255,255,0.2)",
               color: "#fff",
               fontFamily: "var(--font-jetbrains, monospace)",
-              fontSize: "0.68rem",
+              fontSize: "var(--text-mono)",
               letterSpacing: "0.1em",
               padding: "0.3em 0.8em",
               cursor: "pointer",
@@ -119,7 +119,7 @@ export function Credentials({ profile }: CredentialsProps) {
         <RevealBlock delay={0.08}>
           <p style={{
             fontFamily: "var(--font-jetbrains, monospace)",
-            fontSize: "0.65rem",
+            fontSize: "var(--text-mono)",
             letterSpacing: "0.12em",
             textTransform: "uppercase",
             color: "var(--color-fg-muted)",
@@ -150,12 +150,12 @@ export function Credentials({ profile }: CredentialsProps) {
                       : "1px solid var(--color-border)",
                   }}
                 >
-                  <div style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "1rem", alignItems: "start" }}>
+                  <div className="edu-header-row" style={{ display: "grid", gridTemplateColumns: "1fr auto", gap: "1rem", alignItems: "start" }}>
                     <div>
                       <p style={{
                         fontFamily: "var(--font-jetbrains, monospace)",
                         color: "var(--color-fg-muted)",
-                        fontSize: "0.62rem",
+                        fontSize: "var(--text-mono)",
                         letterSpacing: "0.1em",
                         textTransform: "uppercase",
                         marginBottom: "0.35rem",
@@ -174,13 +174,13 @@ export function Credentials({ profile }: CredentialsProps) {
                         {edu.institution}
                       </p>
                       {edu.note && (
-                        <p className="mono" style={{ fontSize: "0.62rem", color: "var(--color-accent)", marginTop: "0.4rem" }}>
+                        <p className="mono" style={{ fontSize: "var(--text-mono)", color: "var(--color-accent)", marginTop: "0.4rem" }}>
                           ✓ {edu.note}
                         </p>
                       )}
                     </div>
                     <div style={{ textAlign: "right", flexShrink: 0 }}>
-                      <p className="mono" style={{ color: "var(--color-fg-muted)", fontSize: "0.68rem", margin: "0 0 0.4rem" }}>
+                      <p className="mono" style={{ color: "var(--color-fg-muted)", fontSize: "var(--text-mono)", margin: "0 0 0.4rem" }}>
                         {edu.startYear
                           ? `${edu.startYear}–${edu.endYear ?? "present"}`
                           : `Passed: ${edu.endYear}`}
@@ -200,7 +200,7 @@ export function Credentials({ profile }: CredentialsProps) {
             <RevealBlock delay={0.08}>
               <p style={{
                 fontFamily: "var(--font-jetbrains, monospace)",
-                fontSize: "0.65rem",
+                fontSize: "var(--text-mono)",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: "var(--color-fg-muted)",
@@ -238,7 +238,7 @@ export function Credentials({ profile }: CredentialsProps) {
                           <div className="cert-thumb-overlay">
                             <span style={{
                               fontFamily: "var(--font-jetbrains, monospace)",
-                              fontSize: "0.65rem",
+                              fontSize: "var(--text-mono)",
                               letterSpacing: "0.1em",
                               textTransform: "uppercase",
                               color: "#fff",
@@ -272,7 +272,7 @@ export function Credentials({ profile }: CredentialsProps) {
                               display: "inline-flex",
                               alignItems: "center",
                               gap: "0.3rem",
-                              fontSize: "0.65rem",
+                              fontSize: "var(--text-mono)",
                               fontFamily: "var(--font-jetbrains, monospace)",
                               color: "var(--color-accent)",
                               letterSpacing: "0.06em",
@@ -301,7 +301,7 @@ export function Credentials({ profile }: CredentialsProps) {
             <RevealBlock delay={0.08}>
               <p style={{
                 fontFamily: "var(--font-jetbrains, monospace)",
-                fontSize: "0.65rem",
+                fontSize: "var(--text-mono)",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: "var(--color-fg-muted)",
@@ -317,7 +317,7 @@ export function Credentials({ profile }: CredentialsProps) {
                 <StaggerItem key={pub.id}>
                   <div className="card" style={{ padding: "1.5rem", marginBottom: "0.75rem" }}>
                     <div style={{ display: "flex", alignItems: "center", gap: "0.5rem", marginBottom: "0.5rem" }}>
-                      <p style={{ fontFamily: "var(--font-jetbrains, monospace)", fontSize: "0.62rem", margin: 0, color: "var(--color-fg-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Publication</p>
+                      <p style={{ fontFamily: "var(--font-jetbrains, monospace)", fontSize: "var(--text-mono)", margin: 0, color: "var(--color-fg-muted)", textTransform: "uppercase", letterSpacing: "0.08em" }}>Publication</p>
                       {pub.quartile && (
                         <span className="chip" style={{ borderColor: "var(--color-accent)", color: "var(--color-accent)" }}>{pub.quartile}</span>
                       )}
@@ -329,7 +329,7 @@ export function Credentials({ profile }: CredentialsProps) {
                       {pub.venue} · {pub.year}
                     </p>
                     {pub.url && (
-                      <a href={pub.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: "0.68rem", fontFamily: "var(--font-jetbrains, monospace)", color: "var(--color-accent)" }}>
+                      <a href={pub.url} target="_blank" rel="noopener noreferrer" style={{ fontSize: "var(--text-mono)", fontFamily: "var(--font-jetbrains, monospace)", color: "var(--color-accent)" }}>
                         Read paper →
                       </a>
                     )}
@@ -346,7 +346,7 @@ export function Credentials({ profile }: CredentialsProps) {
             <RevealBlock delay={0.08}>
               <p style={{
                 fontFamily: "var(--font-jetbrains, monospace)",
-                fontSize: "0.65rem",
+                fontSize: "var(--text-mono)",
                 letterSpacing: "0.12em",
                 textTransform: "uppercase",
                 color: "var(--color-fg-muted)",
@@ -383,7 +383,7 @@ export function Credentials({ profile }: CredentialsProps) {
                         <div className="lead-img-overlay">
                           <span style={{
                             fontFamily: "var(--font-jetbrains, monospace)",
-                            fontSize: "0.62rem",
+                            fontSize: "var(--text-mono)",
                             letterSpacing: "0.1em",
                             textTransform: "uppercase",
                             color: "#fff",
@@ -408,7 +408,7 @@ export function Credentials({ profile }: CredentialsProps) {
                             {lead.role}
                           </h4>
                           <p style={{
-                            fontSize: "0.68rem",
+                            fontSize: "var(--text-mono)",
                             color: "var(--color-accent)",
                             margin: 0,
                             fontFamily: "var(--font-jetbrains, monospace)",
@@ -418,7 +418,7 @@ export function Credentials({ profile }: CredentialsProps) {
                         </div>
                         <span className="mono" style={{
                           color: "var(--color-fg-muted)",
-                          fontSize: "0.65rem",
+                          fontSize: "var(--text-mono)",
                           whiteSpace: "nowrap",
                           flexShrink: 0,
                           background: "var(--color-surface-1)",

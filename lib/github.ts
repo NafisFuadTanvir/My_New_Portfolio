@@ -32,6 +32,7 @@ export async function fetchGitHubRepos(): Promise<{
 
     const res = await fetch(GITHUB_API, {
       headers,
+      signal: AbortSignal.timeout(2500),
       next: { revalidate: REVALIDATE_SECONDS },
     });
 

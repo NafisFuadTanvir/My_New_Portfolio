@@ -64,6 +64,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
       <div className="container">
         {/* Header */}
         <div
+          className="repos-header-row"
           style={{
             display: "grid",
             gridTemplateColumns: "1fr auto",
@@ -90,7 +91,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
             className="mono"
             style={{
               color: fromCache ? "var(--color-fg-muted)" : "var(--color-accent)",
-              fontSize: "0.68rem",
+              fontSize: "var(--text-mono)",
               paddingBottom: "0.2rem",
             }}
             title={fromCache ? "Loaded from cached snapshot" : "Live from GitHub API"}
@@ -116,7 +117,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
           <button
             onClick={() => { setActiveFilter("all"); setShowAll(false); }}
             className={activeFilter === "all" ? "btn-primary" : "btn-secondary"}
-            style={{ padding: "0.3em 0.75em", fontSize: "0.68rem" }}
+            style={{ padding: "0.3em 0.75em", fontSize: "var(--text-mono)" }}
           >
             all
           </button>
@@ -135,7 +136,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
                 borderRadius: "var(--radius-chip)",
                 cursor: "pointer",
                 fontFamily: "var(--font-jetbrains, monospace)",
-                fontSize: "0.68rem",
+                fontSize: "var(--text-mono)",
                 letterSpacing: "0.06em",
                 transition: "background 0.12s, color 0.12s",
               }}
@@ -160,7 +161,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
             padding: 0,
             margin: 0,
             display: "grid",
-            gridTemplateColumns: "repeat(auto-fill, minmax(280px, 1fr))",
+            gridTemplateColumns: "repeat(auto-fill, minmax(min(280px, 100%), 1fr))",
             gap: "1rem",
           }}
         >
@@ -237,7 +238,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
                         display: "flex",
                         alignItems: "center",
                         gap: "0.3rem",
-                        fontSize: "0.68rem",
+                        fontSize: "var(--text-mono)",
                         fontFamily: "var(--font-jetbrains, monospace)",
                         color: "var(--color-fg-muted)",
                       }}
@@ -253,7 +254,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
                   {repo.stargazers_count > 0 && (
                     <span
                       className="mono"
-                      style={{ fontSize: "0.68rem", color: "var(--color-fg-muted)" }}
+                      style={{ fontSize: "var(--text-mono)", color: "var(--color-fg-muted)" }}
                     >
                       {repo.stargazers_count} stars
                     </span>
@@ -261,7 +262,7 @@ export function Repos({ repos, fromCache }: ReposProps) {
                   <span
                     className="mono"
                     style={{
-                      fontSize: "0.68rem",
+                      fontSize: "var(--text-mono)",
                       color: "var(--color-fg-muted)",
                       marginLeft: "auto",
                     }}

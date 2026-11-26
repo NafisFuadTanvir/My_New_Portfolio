@@ -10,6 +10,7 @@ interface TestingApproachProps {
 
 export function TestingApproach({ profile }: TestingApproachProps) {
   const { testingApproach } = profile;
+  if (!testingApproach) return null;
 
   return (
     <section id="testing-approach" aria-label="Testing approach">

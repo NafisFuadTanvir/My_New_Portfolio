@@ -81,6 +81,7 @@ export const SocialLinksSchema = z.object({
   github: z.string().url().optional(),
   linkedin: z.string().url().optional(),
   email: z.string().email().optional(),
+  phone: z.string().optional(),
   bdjobs: z.string().url().optional(),
 });
 export type SocialLinks = z.infer<typeof SocialLinksSchema>;
@@ -111,7 +112,7 @@ export const ProfileSchema = z.object({
   testingApproach: z.object({
     body: z.string().min(80).max(400),
     example: z.string().max(500),
-  }),
+  }).optional(),
 });
 export type Profile = z.infer<typeof ProfileSchema>;
 

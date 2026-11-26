@@ -14,7 +14,6 @@ export function Contact({ profile }: ContactProps) {
   const { social } = profile;
   const [state, setState] = useState<FormState>("idle");
   const [errorMsg, setErrorMsg] = useState("");
-  const [emailRevealed, setEmailRevealed] = useState(false);
   const honeypotRef = useRef<HTMLInputElement>(null);
 
   async function handleSubmit(e: React.FormEvent<HTMLFormElement>) {
@@ -53,9 +52,6 @@ export function Contact({ profile }: ContactProps) {
       setState("error");
     }
   }
-
-  // Split email to deter scrapers — reassemble client-side
-  const emailParts = social.email?.split("@") ?? [];
 
   return (
     <section id="contact" aria-label="Contact" className="section">
@@ -208,7 +204,7 @@ export function Contact({ profile }: ContactProps) {
               className="mono"
               style={{
                 color: "var(--color-fg-muted)",
-                fontSize: "0.68rem",
+                fontSize: "var(--text-mono)",
                 letterSpacing: "0.08em",
                 textTransform: "uppercase",
                 marginBottom: "1.5rem",
@@ -218,41 +214,57 @@ export function Contact({ profile }: ContactProps) {
             </p>
 
             <div style={{ display: "flex", flexDirection: "column", gap: "1.25rem" }}>
-              {/* Email obfuscated */}
               {social.email && (
                 <div>
                   <p
                     className="mono"
                     style={{
                       color: "var(--color-fg-muted)",
-                      fontSize: "0.65rem",
+                      fontSize: "var(--text-mono)",
                       marginBottom: "0.25rem",
                       textTransform: "uppercase",
+                      letterSpacing: "0.06em",
                     }}
                   >
                     Email
                   </p>
-                  {emailRevealed ? (
-                    <a
-                      href={`mailto:${social.email}`}
-                      className="underline-draw"
-                      style={{
-                        fontSize: "var(--text-small)",
-                        color: "var(--color-fg)",
-                      }}
-                    >
-                      {social.email}
-                    </a>
-                  ) : (
-                    <button
-                      onClick={() => setEmailRevealed(true)}
-                      className="btn-secondary"
-                      style={{ padding: "0.3em 0.75em", fontSize: "0.68rem" }}
-                      aria-label="Reveal email address"
-                    >
-                      {emailParts[0]}@···
-                    </button>
-                  )}
+                  <a
+                    href={`mailto:${social.email}`}
+                    className="underline-draw"
+                    style={{
+                      fontSize: "var(--text-body)",
+                      color: "var(--color-fg)",
+                    }}
+                  >
+                    {social.email}
+                  </a>
+                </div>
+              )}
+
+              {social.phone && (
+                <div>
+                  <p
+                    className="mono"
+                    style={{
+                      color: "var(--color-fg-muted)",
+                      fontSize: "var(--text-mono)",
+                      marginBottom: "0.25rem",
+                      textTransform: "uppercase",
+                      letterSpacing: "0.06em",
+                    }}
+                  >
+                    Phone
+                  </p>
+                  <a
+                    href={`tel:+88${social.phone.replace(/\D/g, "")}`}
+                    className="underline-draw"
+                    style={{
+                      fontSize: "var(--text-body)",
+                      color: "var(--color-fg)",
+                    }}
+                  >
+                    {social.phone}
+                  </a>
                 </div>
               )}
 
@@ -262,9 +274,10 @@ export function Contact({ profile }: ContactProps) {
                     className="mono"
                     style={{
                       color: "var(--color-fg-muted)",
-                      fontSize: "0.65rem",
+                      fontSize: "var(--text-mono)",
                       marginBottom: "0.25rem",
                       textTransform: "uppercase",
+                      letterSpacing: "0.06em",
                     }}
                   >
                     LinkedIn
@@ -274,7 +287,7 @@ export function Contact({ profile }: ContactProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline-draw"
-                    style={{ fontSize: "var(--text-small)", color: "var(--color-fg)" }}
+                    style={{ fontSize: "var(--text-body)", color: "var(--color-fg)" }}
                   >
                     Nafis Fuad Tanvir
                   </a>
@@ -287,9 +300,10 @@ export function Contact({ profile }: ContactProps) {
                     className="mono"
                     style={{
                       color: "var(--color-fg-muted)",
-                      fontSize: "0.65rem",
+                      fontSize: "var(--text-mono)",
                       marginBottom: "0.25rem",
                       textTransform: "uppercase",
+                      letterSpacing: "0.06em",
                     }}
                   >
                     GitHub
@@ -299,7 +313,7 @@ export function Contact({ profile }: ContactProps) {
                     target="_blank"
                     rel="noopener noreferrer"
                     className="underline-draw"
-                    style={{ fontSize: "var(--text-small)", color: "var(--color-fg)" }}
+                    style={{ fontSize: "var(--text-body)", color: "var(--color-fg)" }}
                   >
                     NafisFuadTanvir
                   </a>
@@ -317,25 +331,6 @@ export function Contact({ profile }: ContactProps) {
                 </a>
               </div>
             </div>
-
-            {/* Testing note */}
-            <p
-              className="mono"
-              style={{
-                marginTop: "2rem",
-                fontSize: "0.65rem",
-                color: "var(--color-fg-muted)",
-                lineHeight: 1.5,
-              }}
-            >
-              <a
-                href="#testing-note"
-                className="underline-draw"
-                style={{ color: "var(--color-fg-muted)" }}
-              >
-                How this site is tested
-              </a>
-            </p>
           </div>
         </div>
       </div>

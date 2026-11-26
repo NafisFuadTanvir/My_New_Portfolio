@@ -1,9 +1,9 @@
 {
   "name": "Nafis Fuad Tanvir",
-  "tagline": "Technology & Operations Professional · CSE Graduate",
-  "valueStatement": "A Computer Science graduate with hands-on experience in software quality assurance, MIS operations, and AI-powered workflows. I bring technical depth and operational clarity to teams — whether the role calls for quality engineering, operations management, or digital innovation.",
+  "tagline": "CSE Graduate · Software, QA, MIS & Digital Operations",
+  "valueStatement": "A Computer Science & Engineering graduate with hands-on experience across software development, quality assurance, MIS operations, and AI-powered workflows. Adaptable and detail-driven, I deliver reliable technical and operational results across engineering, analytics, and management teams.",
   "location": "Chattogram, Bangladesh",
-  "availability": "Open to Officer, Junior Officer & Executive roles — Chattogram or remote",
+  "availability": "Open to full-time roles across Software, QA, MIS & Operations — Chattogram or remote",
   "bio": [
     "I am a CSE graduate with practical experience spanning software quality assurance, management information systems, and modern AI tooling. I have worked in professional environments — leading data integrity initiatives at MGH Group and building test automation frameworks independently — and I understand how technology drives operational outcomes.",
     "Beyond testing, I am deeply engaged with AI-driven productivity: from agentic coding pipelines and workflow automation (n8n) to AI-assisted content creation and WordPress-based digital solutions. I adapt quickly, communicate clearly, and deliver results whether I am debugging a system or designing a business workflow."
@@ -17,7 +17,8 @@
   "social": {
     "github": "https://github.com/NafisFuadTanvir",
     "linkedin": "https://www.linkedin.com/in/nafis-fuad-tanvir-2a17bb232/",
-    "email": "nafisfuadtanvir@example.com"
+    "email": "nafisf026@gmail.com",
+    "phone": "01323237011"
   },
   "experience": [
     {
@@ -108,9 +109,10 @@
   "publications": [
     {
       "id": "elsevier-pub-1",
-      "title": "Research publication — title to be confirmed",
-      "venue": "Elsevier",
-      "year": 2023,
+      "title": "Device and data Heterogeneity Aware SplitFed Learning for Digital Twin empowered Industrial Internet of Things",
+      "venue": "Computer Networks (Elsevier)",
+      "year": 2025,
+      "url": "https://www.sciencedirect.com/science/article/pii/S1389128625004451?dgcid=coauthor",
       "quartile": "Q1"
     }
   ],
@@ -187,7 +189,8 @@
         { "name": "SQL", "proficiency": "Comfortable" },
         { "name": "Power BI", "proficiency": "Comfortable" },
         { "name": "Jira", "proficiency": "Daily" },
-        { "name": "MS Office", "proficiency": "Daily" }
+        { "name": "MS Office", "proficiency": "Daily" },
+        { "name": "Google Workspace", "proficiency": "Daily" }
       ]
     },
     {

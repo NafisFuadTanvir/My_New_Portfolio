@@ -45,6 +45,7 @@ export default function ResumePage() {
 
             {/* Header */}
             <div
+              className="resume-header-row"
               style={{
                 display: "grid",
                 gridTemplateColumns: "1fr auto",

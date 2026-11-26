@@ -118,7 +118,7 @@ export default function RootLayout({
           }}
         />
       </head>
-      <body style={{ position: "relative" }}>
+      <body suppressHydrationWarning style={{ position: "relative" }}>
         <ThemeProvider>
           <AnimatedBackground />
           <SmoothScroll>

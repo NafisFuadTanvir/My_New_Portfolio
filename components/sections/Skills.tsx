@@ -56,7 +56,7 @@ export function Skills({ profile }: SkillsProps) {
               <p
                 style={{
                   fontFamily: "var(--font-jetbrains, monospace)",
-                  fontSize: "0.65rem",
+                  fontSize: "var(--text-mono)",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
                   color: "var(--color-fg-muted)",
@@ -83,7 +83,7 @@ export function Skills({ profile }: SkillsProps) {
                       style={{
                         fontFamily: "var(--font-jetbrains, monospace)",
                         color: "var(--color-fg-muted)",
-                        fontSize: "0.65rem",
+                        fontSize: "var(--text-mono)",
                         letterSpacing: "0.08em",
                         textTransform: "uppercase",
                         margin: "0 0 0.5rem",
@@ -132,7 +132,7 @@ export function Skills({ profile }: SkillsProps) {
               <p
                 style={{
                   fontFamily: "var(--font-jetbrains, monospace)",
-                  fontSize: "0.65rem",
+                  fontSize: "var(--text-mono)",
                   letterSpacing: "0.12em",
                   textTransform: "uppercase",
                   color: "var(--color-fg-muted)",
@@ -158,7 +158,7 @@ export function Skills({ profile }: SkillsProps) {
                       style={{
                         fontFamily: "var(--font-jetbrains, monospace)",
                         color: group.group === "Soft skills" ? "var(--color-amber)" : "var(--color-accent)",
-                        fontSize: "0.65rem",
+                        fontSize: "var(--text-mono)",
                         letterSpacing: "0.08em",
                         textTransform: "uppercase",
                         margin: "0 0 0.5rem",
@@ -211,7 +211,7 @@ export function Skills({ profile }: SkillsProps) {
                 key={p}
                 className="mono"
                 style={{
-                  fontSize: "0.65rem",
+                  fontSize: "var(--text-mono)",
                   color: "var(--color-fg-muted)",
                   letterSpacing: "0.08em",
                   display: "flex",

@@ -11,7 +11,7 @@
   --color-surface-1:  #141310;   /* Slightly lifted surface */
   --color-surface-2:  #1D1B17;   /* Card / elevated bg      */
   --color-fg:         #F0EBE0;   /* Warm off-white text     */
-  --color-fg-muted:   #8A8678;   /* Muted warm grey         */
+  --color-fg-muted:   #B8B2A2;   /* Clear warm stone grey   */
   --color-accent:     #FF5A2B;   /* Lifted vermilion        */
   --color-accent-dim: #C63D17;   /* Deeper accent for glow  */
   --color-amber:      #F5A623;   /* Warm amber highlight    */
@@ -56,8 +56,8 @@
   --text-heading:    clamp(1.5rem, 3vw, 2.25rem);
   --text-subheading: clamp(1.125rem, 2vw, 1.5rem);
   --text-body:       clamp(1rem, 1.5vw, 1.125rem);
-  --text-small:      clamp(0.75rem, 1vw, 0.875rem);
-  --text-mono:       clamp(0.7rem, 0.9vw, 0.8rem);
+  --text-small:      clamp(0.84rem, 1.05vw, 0.94rem);
+  --text-mono:       clamp(0.78rem, 0.95vw, 0.875rem);
 
   /* Spacing */
   --section-gap:     clamp(4rem, 10vw, 8rem);
@@ -87,6 +87,10 @@ html {
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
   text-size-adjust: 100%;
+}
+
+section[id] {
+  scroll-margin-top: 4rem;
 }
 
 @media (prefers-reduced-motion: reduce) {
@@ -292,9 +296,52 @@ hr {
   outline-offset: var(--focus-ring-offset);
 }
 
-/* ─── Responsive visibility ──────────────────────────────────────────────── */
+/* ─── Responsive visibility & mobile alignment ───────────────────────────── */
 @media (max-width: 767px) {
   .hidden-mobile { display: none !important; }
+
+  #hero {
+    padding-top: 1.5rem !important;
+  }
+  .hero-main-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.75rem !important;
+    padding-top: 1rem !important;
+  }
+  .hero-photo-wrap {
+    order: -1;
+    justify-self: start;
+  }
+  .hero-photo-frame {
+    width: clamp(140px, 42vw, 190px) !important;
+  }
+  .hero-bottom-grid {
+    grid-template-columns: 1fr !important;
+    gap: 1.5rem !important;
+  }
+  .hero-meta {
+    align-items: flex-start !important;
+    border-top: 1px solid var(--color-border);
+    padding-top: 1.25rem;
+  }
+  .hero-meta p {
+    text-align: left !important;
+  }
+
+  .exp-header-row,
+  .edu-header-row,
+  .repos-header-row,
+  .resume-header-row {
+    grid-template-columns: 1fr !important;
+    gap: 0.6rem !important;
+  }
+  .exp-meta {
+    text-align: left !important;
+  }
+  .work-row {
+    grid-template-columns: 2rem 1fr auto !important;
+    gap: 0.75rem !important;
+  }
 }
 @media (min-width: 768px) {
   .hidden-desktop { display: none !important; }

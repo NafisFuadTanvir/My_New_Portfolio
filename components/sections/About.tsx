@@ -89,8 +89,8 @@ export function About({ profile }: AboutProps) {
                       className="mono"
                       style={{
                         color: "var(--color-fg-muted)",
-                        fontSize: "0.68rem",
-                        letterSpacing: "0.08em",
+                        fontSize: "var(--text-mono)",
+                        letterSpacing: "0.06em",
                         textTransform: "uppercase",
                       }}
                     >
